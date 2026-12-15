@@ -25,7 +25,7 @@ function Field({
 }
 
 const selectClass =
-  "w-full rounded-xl border border-[var(--line)] bg-white px-3 py-2.5 text-sm text-[var(--ink)] outline-none focus:border-[var(--accent)]";
+  "w-full border border-[var(--line)] bg-ink-850 px-3 py-2.5 text-sm [color-scheme:dark] text-[var(--ink)] outline-none focus:border-[var(--accent)]";
 
 export function IntakeForm({ value, onChange }: Props) {
   function set<K extends keyof IntakeAnswers>(key: K, val: IntakeAnswers[K]) {
@@ -83,10 +83,10 @@ export function IntakeForm({ value, onChange }: Props) {
                 key={concern}
                 type="button"
                 onClick={() => toggleConcern(concern)}
-                className={`rounded-full border px-3 py-1.5 text-xs transition ${
+                className={`border px-3.5 py-2 text-sm transition ${
                   active
                     ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
-                    : "border-[var(--line)] bg-white text-[var(--ink-muted)]"
+                    : "border-[var(--line)] bg-ink-900 text-[var(--ink-muted)]"
                 }`}
               >
                 {concern}

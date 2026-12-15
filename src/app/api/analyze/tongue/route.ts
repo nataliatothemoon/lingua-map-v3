@@ -7,7 +7,7 @@ import {
   KNOWLEDGE_PROMPT_BLOCK,
   SOURCE_ATTRIBUTIONS,
 } from "@/lib/tcm/tongue-knowledge";
-import type { FollowUpQuestion, TongueAnalysis, TongueFeatures } from "@/lib/types";
+import type { TongueAnalysis, TongueFeatures } from "@/lib/types";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -32,23 +32,6 @@ function normalizeFeatures(raw: Partial<TongueFeatures> | undefined): TongueFeat
   };
 }
 
-function normalizeQuestions(raw: unknown): FollowUpQuestion[] {
-  if (!Array.isArray(raw)) return [];
-  return raw
-    .slice(0, 6)
-    .map((item, index) => {
-      const q = item as Partial<FollowUpQuestion>;
-      const options = Array.isArray(q.options) ? q.options.map(String).slice(0, 5) : ["Yes", "Somewhat", "No"];
-      return {
-        id: String(q.id || `q${index + 1}`),
-        question: String(q.question || "Any related symptoms recently?"),
-        why: String(q.why || "Clarifies pattern differentiation from tongue signs."),
-        options: options.length ? options : ["Yes", "Somewhat", "No"],
-      };
-    })
-    .filter((q) => q.question.length > 0);
-}
-
 export async function POST(request: Request) {
   const limited = enforceRateLimit(request);
   if (limited) return limited;
@@ -68,7 +51,7 @@ export async function POST(request: Request) {
   try {
     const openai = getOpenAI();
     const mappingHints = FEATURE_MAPPINGS.map(
-      (m) => `- Signs: ${m.signs.join(", ")} → patterns: ${m.patterns.join("; ")}; follow-ups: ${m.followUpThemes.join(", ")} [${m.citations.join("; ")}]`,
+      (m) => `- Signs: ${m.signs.join(", ")} → patterns: ${m.patterns.join("; ")} [${m.citations.join("; ")}]`,
     ).join("\n");
 
     const completion = await openai.chat.completions.create({
@@ -79,7 +62,7 @@ export async function POST(request: Request) {
           role: "system",
           content: `${KNOWLEDGE_PROMPT_BLOCK}
 
-Extract educational tongue features and generate adaptive lifestyle/symptom follow-up questions.
+Extract educational tongue features from the photo. Follow-up questions are generated in a later step, after the user's intake.
 Return ONLY JSON:
 {
   "features": {
@@ -89,16 +72,13 @@ Return ONLY JSON:
     "moisture": string,
     "zones": { "tip": string, "center": string, "sides": string, "root": string },
     "notableSigns": string[]
-  },
-  "followUpQuestions": [
-    { "id": string, "question": string, "why": string, "options": string[] }
-  ]
+  }
 }
 
 Rules:
-- Provide 3 to 6 followUpQuestions tightly based on observed tongue signs (sleep, diet, digestion, cold/heat, fluids, stress, activity).
-- Each question needs short multiple-choice options.
-- Do not diagnose yet; extraction + questions only.
+- Describe only what is visible. Use "uncertain" or "not clearly assessable" rather than guessing.
+- Note lighting or camera effects that could distort colour in notableSigns.
+- Do not diagnose; extraction only.
 - Sources for grounding: ${SOURCE_ATTRIBUTIONS.join(" | ")}
 Feature mapping hints:
 ${mappingHints}
@@ -107,7 +87,7 @@ Disclaimer: ${DISCLAIMER}`,
         {
           role: "user",
           content: [
-            { type: "text", text: "Analyze this tongue photo for educational TCM-inspired feature extraction and follow-up questions." },
+            { type: "text", text: "Analyze this tongue photo for educational TCM-inspired feature extraction." },
             { type: "image_url", image_url: { url: imageDataUrl } },
           ],
         },
@@ -117,34 +97,7 @@ Disclaimer: ${DISCLAIMER}`,
 
     const raw = completion.choices[0]?.message?.content || "{}";
     const parsed = JSON.parse(raw) as Partial<TongueAnalysis>;
-    const analysis: TongueAnalysis = {
-      features: normalizeFeatures(parsed.features),
-      followUpQuestions: normalizeQuestions(parsed.followUpQuestions),
-    };
-
-    if (analysis.followUpQuestions.length < 3) {
-      analysis.followUpQuestions = [
-        ...analysis.followUpQuestions,
-        {
-          id: "sleep",
-          question: "How has your sleep been over the past week?",
-          why: "Tongue tip and yin/heat signs are often clarified by sleep quality.",
-          options: ["Poor / restless", "Mixed", "Mostly restorative"],
-        },
-        {
-          id: "digestion",
-          question: "How is your digestion after meals?",
-          why: "Center coating and tooth marks often relate to Spleen/Stomach function.",
-          options: ["Bloating or heaviness", "Variable", "Comfortable"],
-        },
-        {
-          id: "coldheat",
-          question: "Do you tend to feel cold or warm in daily life?",
-          why: "Body color and moisture help differentiate cold vs heat presentations.",
-          options: ["Often cold", "Neutral", "Often warm"],
-        },
-      ].slice(0, 6);
-    }
+    const analysis: TongueAnalysis = { features: normalizeFeatures(parsed.features) };
 
     return NextResponse.json(analysis);
   } catch (error) {

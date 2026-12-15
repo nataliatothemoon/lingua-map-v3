@@ -7,7 +7,7 @@ export function GoDeeper({ items }: { items: { title: string; body: string }[] }
     <div className="space-y-3">
       <SubHeading>Go deeper</SubHeading>
       {items.map((item) => (
-        <details key={item.title} className="group rounded-xl border border-[var(--line)] bg-white/80 px-4 py-3">
+        <details key={item.title} className="group border border-[var(--line)] bg-ink-900 px-4 py-3">
           <summary className="cursor-pointer list-none font-medium text-[var(--ink)] marker:hidden">
             <span className="mr-2 inline-block text-[var(--accent)] transition group-open:rotate-90">›</span>
             {item.title}

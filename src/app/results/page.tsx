@@ -32,14 +32,14 @@ export default function ResultsPage() {
 
   if (!session?.report) {
     return (
-      <main className="space-y-4 rounded-3xl border border-[var(--line)] bg-white/80 p-8 text-center">
-        <h1 className="font-[family-name:var(--font-display)] text-2xl">No report yet</h1>
+      <main id="main" className="space-y-4 border border-[var(--line)] bg-ink-900 p-8 text-center">
+        <h1 className="font-serif text-2xl font-light text-ivory-50">No report yet</h1>
         <p className="text-sm text-[var(--ink-muted)]">
           Complete a tongue assessment to see your educational map and pattern suggestions.
         </p>
         <Link
           href="/assess"
-          className="inline-flex rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white"
+          className="inline-flex text-label bg-ivory-50 px-5 py-3 text-ink-950 hover:bg-sage-300"
         >
           Start assessment
         </Link>
@@ -78,18 +78,18 @@ function DetailedReportView({
   return (
     <GlossaryProvider glossary={detailed.glossary}>
       <ReadingProgress />
-      <main className="space-y-10">
+      <main id="main" className="space-y-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs uppercase tracking-[0.18em] text-[var(--accent)]">Your detailed report</p>
-            <h1 className="mt-2 font-[family-name:var(--font-display)] text-3xl text-[var(--ink)] sm:text-4xl">
+            <p className="text-label text-[var(--accent)]">Your detailed report</p>
+            <h1 className="mt-2 font-serif font-light text-3xl text-[var(--ink)] sm:text-4xl">
               What your tongue is telling you
             </h1>
           </div>
           <Link
             href="/assess"
             onClick={() => clearSession()}
-            className="no-print rounded-full border border-[var(--line)] bg-white px-4 py-2.5 text-sm"
+            className="no-print text-label border border-ivory-50/25 px-4 py-3 text-ivory-100 hover:border-ivory-50/60"
           >
             New assessment
           </Link>
@@ -122,7 +122,7 @@ function DetailedReportView({
             <Section id="how-they-relate" eyebrow="Connections" title="How your patterns relate">
               <RichText text={detailed.howPatternsRelate} className="max-w-[70ch]" />
               {detailed.setAside.length > 0 && (
-                <div className="rounded-2xl border border-[var(--line)] bg-white/85 p-5">
+                <div className="border border-[var(--line)] bg-ink-900 p-5">
                   <h3 className="text-lg font-semibold text-[var(--ink)]">What this is not</h3>
                   <p className="mt-1 text-xs text-[var(--ink-muted)]">Patterns we considered and set aside, and why.</p>
                   <ul className="mt-3 space-y-3 text-sm">
@@ -174,8 +174,8 @@ function DetailedReportView({
 
 function LegacyReport({ report }: { report: DiagnosisReport }) {
   return (
-    <main className="space-y-6 rounded-3xl border border-[var(--line)] bg-white/80 p-8">
-      <h1 className="font-[family-name:var(--font-display)] text-2xl">Your earlier report</h1>
+    <main id="main" className="space-y-6 border border-[var(--line)] bg-ink-900 p-8">
+      <h1 className="font-serif text-2xl font-light text-ivory-50">Your earlier report</h1>
       <p className="text-sm text-[var(--ink-muted)]">{report.summary}</p>
       <ul className="list-disc space-y-1 pl-5 text-sm text-[var(--ink-muted)]">
         {report.patterns.map((p) => (
@@ -188,7 +188,7 @@ function LegacyReport({ report }: { report: DiagnosisReport }) {
       <Link
         href="/assess"
         onClick={() => clearSession()}
-        className="inline-flex rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white"
+        className="inline-flex text-label bg-ivory-50 px-5 py-3 text-ink-950 hover:bg-sage-300"
       >
         New assessment
       </Link>

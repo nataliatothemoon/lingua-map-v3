@@ -1,58 +1,234 @@
 @import "tailwindcss";
 
-:root {
-  --background: #f3f7f6;
-  --foreground: #16302b;
-  --ink: #16302b;
-  --ink-muted: #5b6f6a;
-  --panel: rgba(255, 255, 255, 0.72);
-  --panel-strong: #d9e8e3;
-  --line: #c9d9d3;
-  --accent: #2a6f6a;
-  --accent-hover: #215853;
-  --accent-soft: #d9efeb;
-  --font-display: var(--font-display);
-  --font-sans: var(--font-body);
+/* ------------------------------------------------------------------ *
+ * Design tokens, mirrored from the ETERNA site (eterna-tech-site,
+ * app/globals.css). Keep in sync: charcoal ground, muted forest + sage,
+ * warm ivory type, one brass accent reserved for status markers.
+ * ------------------------------------------------------------------ */
+@theme inline {
+  --color-ink-950: #060807;
+  --color-ink-900: #0a0d0b;
+  --color-ink-850: #0e120f;
+  --color-ink-800: #131814;
+  --color-ink-700: #1b221d;
+  --color-ink-600: #263029;
+
+  --color-forest-700: #25382d;
+  --color-forest-600: #34503f;
+  --color-forest-500: #4a6b57;
+
+  --color-sage-500: #7f9a85;
+  --color-sage-400: #9db3a1;
+  --color-sage-300: #bccabd;
+
+  --color-ivory-50: #f5f0e4;
+  --color-ivory-100: #ebe6d8;
+  --color-ivory-300: #c9c4b4;
+  --color-ivory-400: #a5a191;
+  --color-ivory-500: #878473;
+
+  --color-brass-400: #b9a46f;
+  --color-clay-400: #c98f7e;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --ease-institution: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  --animate-spin-slow: spin-slow 180s linear infinite;
+  --animate-spin-slower: spin-slow 320s linear infinite reverse;
+  --animate-ping-soft: ping-soft 3.6s var(--ease-institution) infinite;
+  --animate-rise: rise 1.2s var(--ease-institution) both;
+  --animate-scan: scan 7s var(--ease-institution) infinite;
+
+  @keyframes spin-slow {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes ping-soft {
+    0% {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+    80%,
+    100% {
+      transform: scale(3.4);
+      opacity: 0;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes scan {
+    0% {
+      transform: translateY(0);
+      opacity: 0;
+    }
+    10%,
+    90% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+  }
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-body);
+/* Semantic aliases used by the assessment and report components. */
+:root {
+  color-scheme: dark;
+  --ink: var(--color-ivory-50);
+  --ink-muted: var(--color-ivory-300);
+  --panel: color-mix(in oklab, var(--color-ivory-50) 4%, transparent);
+  --panel-strong: var(--color-ink-700);
+  --line: color-mix(in oklab, var(--color-ivory-50) 12%, transparent);
+  --accent: var(--color-sage-300);
+  --accent-hover: var(--color-sage-400);
+  --accent-soft: color-mix(in oklab, var(--color-sage-400) 16%, transparent);
+}
+
+html {
+  background: var(--color-ink-950);
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
   min-height: 100vh;
-  color: var(--ink);
-  background:
-    radial-gradient(1200px 600px at 10% -10%, rgba(42, 111, 106, 0.14), transparent 55%),
-    radial-gradient(900px 500px at 100% 0%, rgba(90, 140, 160, 0.12), transparent 50%),
-    linear-gradient(180deg, #eef5f3 0%, #f7faf9 40%, #eef2f4 100%);
-  font-family: var(--font-body), "Segoe UI", sans-serif;
+  background: var(--color-ink-950);
+  color: var(--color-ivory-100);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-forest-600);
+  color: var(--color-ivory-50);
+}
+
+:focus-visible {
+  outline: 1px solid var(--color-sage-300);
+  outline-offset: 4px;
+  border-radius: 2px;
 }
 
 a {
-  color: inherit;
   text-decoration: none;
-}
-
-html {
-  scroll-behavior: smooth;
 }
 
 summary::-webkit-details-marker {
   display: none;
 }
 
+/* Fine archival grain, a single cached tile. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+@utility text-display {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  letter-spacing: -0.018em;
+  line-height: 1.04;
+  font-variation-settings: "opsz" 72;
+}
+
+@utility text-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@utility hairline {
+  border-color: color-mix(in oklab, var(--color-ivory-50) 10%, transparent);
+}
+
+/* Vertical guide lines that frame the page like a technical drawing. */
+@utility guides {
+  background-image: linear-gradient(
+    to right,
+    color-mix(in oklab, var(--color-ivory-50) 5%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: calc(100% / 6) 100%;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 1s var(--ease-institution),
+      transform 1s var(--ease-institution);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+  [data-reveal][data-visible="true"] {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+}
+
+/* Hero intro uses pure CSS so it works before hydration. */
+.intro {
+  animation: rise 1.3s var(--ease-institution) both;
+  animation-delay: var(--intro-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro,
+  [class*="animate-"] {
+    animation: none !important;
+  }
+}
+
 @media print {
   body {
     background: #fff;
+    color: #111;
   }
-
+  body::before {
+    display: none;
+  }
+  :root {
+    --ink: #111;
+    --ink-muted: #444;
+    --line: #ccc;
+    --accent: #25382d;
+    --panel: #f4f4f0;
+  }
   .no-print {
     display: none !important;
   }
-
   section,
   article {
     break-inside: avoid-page;

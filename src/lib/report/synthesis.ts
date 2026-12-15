@@ -90,6 +90,7 @@ Every later section builds on this decision, so it must be internally consistent
 Rules:
 - Choose 1 to 4 patterns from the catalog below. Exactly one is the root (the underlying weakness). Others are branch (what shows up), trigger (what sets it off), or vulnerability (what leaves the body exposed).
 - Check every answer against every catalog pattern. If an answer directly matches a pattern's signs (for example, sensitivity to weather matches Weak Defensive Qi; iced drinks match Cold or Dampness), either include that pattern or explain in setAside why not.
+- Each follow-up carries "distinguishes", the pattern ids that question was written to separate. Use the answer to favour one of those patterns over the others. An answer of "Not sure / doesn't apply" is neutral, and when most answers are neutral, lower confidence and say so.
 - Weigh tongue signs AND answers. If they disagree, lower confidence and say so in howPatternsRelate.
 - setAside lists plausible patterns you ruled out by their display name, with the evidence that ruled them out.
 - featureDifferentials covers each visible tongue feature with two or three readings plus a photo caveat.

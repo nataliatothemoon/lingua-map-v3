@@ -15,7 +15,7 @@ export function SummaryCard({ card }: { card: DetailedReport["summaryCard"] }) {
       className="scroll-mt-24 border border-[var(--line)] bg-ink-850 p-6 sm:p-8"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <p className="text-xs uppercase tracking-[0.2em] text-[var(--accent)]">🌿 Your wellness care plan</p>
+        <p className="text-label text-[var(--accent)]">Your care plan</p>
         <button
           type="button"
           onClick={printReport}
@@ -33,13 +33,13 @@ export function SummaryCard({ card }: { card: DetailedReport["summaryCard"] }) {
           </dd>
         </div>
         <div>
-          <dt className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">⚖️ The core imbalance</dt>
+          <dt className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">The core imbalance</dt>
           <dd className="mt-1 font-serif font-light text-xl leading-snug text-[var(--ink)]">
             <InlineText text={card.coreImbalance} />
           </dd>
         </div>
         <div>
-          <dt className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">✅ Your top three actions</dt>
+          <dt className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">Your top three actions</dt>
           <dd>
             <ol className="mt-2 space-y-2">
               {card.topActions.map((action, i) => (

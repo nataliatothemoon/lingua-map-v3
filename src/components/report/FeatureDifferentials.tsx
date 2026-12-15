@@ -25,7 +25,7 @@ export function FeatureDifferentials({ items }: { items: FeatureDifferential[] }
               ))}
             </ol>
             <p className="mt-3 bg-[var(--panel-strong)]/50 px-3 py-2 text-xs text-[var(--ink-muted)]">
-              📷 {item.photoCaveat}
+              <span className="text-label mr-2 text-ivory-500">Photo caveat</span>{item.photoCaveat}
             </p>
           </article>
         ))}

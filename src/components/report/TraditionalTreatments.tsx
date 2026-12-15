@@ -17,7 +17,7 @@ function TreatmentList({ title, items }: { title: string; items: TraditionalTrea
                 <span className="font-medium text-[var(--ink)]">Why it could fit you:</span> {t.whyForYou}
               </p>
             )}
-            {t.caution && <p className="mt-1 text-xs font-medium text-brass-400">⚠ {t.caution}</p>}
+            {t.caution && <p className="mt-1 text-xs font-medium text-brass-400">Caution: {t.caution}</p>}
           </li>
         ))}
       </ul>

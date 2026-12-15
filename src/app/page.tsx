@@ -25,7 +25,8 @@ export default function HomePage() {
           className="intro pointer-events-none absolute -right-[22%] top-[12%] -z-10 w-[130%] max-w-none opacity-45 sm:-right-[6%] sm:top-1/2 sm:w-[70vw] sm:-translate-y-[46%] sm:opacity-90 lg:-right-[2%] lg:w-[min(58vw,118svh)]"
           style={delay(150)}
         >
-          <TongueDiagram className="h-auto w-full" />
+          <TongueDiagram className="hidden h-auto w-full sm:block" />
+          <TongueDiagram labelled={false} className="mx-auto h-auto w-3/4 sm:hidden" />
         </div>
         <div
           aria-hidden

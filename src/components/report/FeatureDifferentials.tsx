@@ -12,7 +12,7 @@ export function FeatureDifferentials({ items }: { items: FeatureDifferential[] }
       </p>
       <div className="grid gap-4 md:grid-cols-2">
         {items.map((item) => (
-          <article key={item.feature} className="rounded-2xl border border-[var(--line)] bg-white/85 p-5">
+          <article key={item.feature} className="border border-[var(--line)] bg-ink-900 p-5">
             <h3 className="text-base font-semibold text-[var(--ink)]">{item.feature}</h3>
             <p className="mt-1 text-sm text-[var(--ink-muted)]">
               <span className="font-medium text-[var(--ink)]">Observed:</span> {item.observed}
@@ -24,7 +24,7 @@ export function FeatureDifferentials({ items }: { items: FeatureDifferential[] }
                 </li>
               ))}
             </ol>
-            <p className="mt-3 rounded-lg bg-[var(--panel-strong)]/50 px-3 py-2 text-xs text-[var(--ink-muted)]">
+            <p className="mt-3 bg-[var(--panel-strong)]/50 px-3 py-2 text-xs text-[var(--ink-muted)]">
               📷 {item.photoCaveat}
             </p>
           </article>

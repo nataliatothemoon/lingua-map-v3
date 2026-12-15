@@ -13,8 +13,8 @@ export function RoleBadge({ role }: { role: PatternRole }) {
   return (
     <span
       title={ROLE_LABELS[role].hint}
-      className={`rounded-full px-3 py-1 text-xs font-semibold ${
-        isRoot ? "bg-[var(--accent)] text-white" : "bg-[var(--accent-soft)] text-[var(--accent)]"
+      className={`text-label border px-2.5 py-1 ${
+        isRoot ? "border-sage-300 bg-sage-300 text-ink-950" : "border-sage-400/40 text-sage-300"
       }`}
     >
       {ROLE_LABELS[role].label}
@@ -34,7 +34,7 @@ export function PatternsAtAGlance({ dives }: { dives: PatternDeepDive[] }) {
           <a
             key={dive.patternId}
             href={`#${patternAnchor(dive.patternId)}`}
-            className="group rounded-2xl border border-[var(--line)] bg-white/85 p-5 transition hover:border-[var(--accent)]"
+            className="group border border-[var(--line)] bg-ink-900 p-5 transition hover:border-[var(--accent)]"
           >
             <div className="flex flex-wrap items-center gap-2">
               <RoleBadge role={dive.role} />

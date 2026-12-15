@@ -4,7 +4,7 @@ import type { DetailedReport } from "@/lib/types";
 
 function PlanColumn({ title, subtitle, steps }: { title: string; subtitle: string; steps: string[] }) {
   return (
-    <div className="rounded-2xl border border-[var(--line)] bg-white/85 p-5">
+    <div className="border border-[var(--line)] bg-ink-900 p-5">
       <h3 className="text-lg font-semibold text-[var(--ink)]">{title}</h3>
       <p className="mt-1 text-xs text-[var(--ink-muted)]">{subtitle}</p>
       <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-[var(--ink-muted)]">

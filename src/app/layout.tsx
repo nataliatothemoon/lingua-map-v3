@@ -1,47 +1,52 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { DM_Sans, Fraunces } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono, Newsreader } from "next/font/google";
+import { Footer } from "@/components/layout/footer";
+import { Header } from "@/components/layout/header";
 import "./globals.css";
 
-const display = Fraunces({
-  variable: "--font-display",
+const sans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "swap" });
+const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
+const serif = Newsreader({
+  variable: "--font-newsreader",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  display: "swap",
 });
 
-const body = DM_Sans({
-  variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
+const title = "Lingua Map — Tongue analysis, made simple";
+const description =
+  "An educational, TCM-inspired tongue analysis tool by ETERNA. Take a photo, answer a few tailored questions, and get a clear report.";
 
 export const metadata: Metadata = {
-  title: "Lingua Map — TCM Tongue Diagnostics",
-  description:
-    "Educational TCM-inspired tongue map analysis with guided capture, intake, and lifestyle-oriented insights.",
+  title: { default: title, template: "%s · Lingua Map" },
+  description,
+  applicationName: "Lingua Map",
+  openGraph: { type: "website", title, description, siteName: "ETERNA · Lingua Map" },
+  twitter: { card: "summary_large_image", title, description },
+  robots: { index: true, follow: true },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#060807",
+  colorScheme: "dark",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className={`${display.variable} ${body.variable} antialiased`}>
-        <div className="mx-auto min-h-screen w-full max-w-5xl px-4 pb-16 pt-6 sm:px-6">
-          <header className="no-print mb-8 flex items-center justify-between gap-4">
-            <Link href="/" className="font-[family-name:var(--font-display)] text-xl tracking-tight text-[var(--ink)]">
-              Lingua Map
-            </Link>
-            <nav className="flex items-center gap-3 text-sm text-[var(--ink-muted)]">
-              <Link href="/assess" className="hover:text-[var(--ink)]">
-                Assess
-              </Link>
-            </nav>
-          </header>
-          {children}
-        </div>
+    <html lang="en" className={`${sans.variable} ${mono.variable} ${serif.variable}`}>
+      <body>
+        <a
+          href="#main"
+          className="text-label fixed left-4 top-4 z-[90] -translate-y-24 bg-ivory-50 px-4 py-3 text-ink-950 transition-transform focus:translate-y-0"
+        >
+          Skip to content
+        </a>
+        <Header />
+        {children}
+        <Footer />
       </body>
     </html>
   );

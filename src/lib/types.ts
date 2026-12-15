@@ -27,14 +27,22 @@ export type TongueFeatures = {
 
 export type FollowUpQuestion = {
   id: string;
+  topic: string;
   question: string;
   why: string;
   options: string[];
+  /** Catalog pattern ids this question helps tell apart. */
+  distinguishes: string[];
 };
 
 export type TongueAnalysis = {
   features: TongueFeatures;
+};
+
+export type FollowUpResponse = {
+  candidatePatterns: string[];
   followUpQuestions: FollowUpQuestion[];
+  usedFallback: boolean;
 };
 
 export type IntakeAnswers = {
@@ -127,6 +135,7 @@ export type AssessmentSession = {
   imageDataUrl: string;
   quality: QualityResult | null;
   analysis: TongueAnalysis | null;
+  followUpQuestions: FollowUpQuestion[];
   intake: Partial<IntakeAnswers>;
   followUpAnswers: Record<string, string>;
   report: DiagnosisReport | null;

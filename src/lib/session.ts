@@ -1,6 +1,6 @@
 import type { AssessmentSession } from "@/lib/types";
 
-const KEY = "tcm-tongue-assessment-v1";
+const KEY = "lingua-map-v3-assessment";
 
 export function saveSession(session: AssessmentSession) {
   if (typeof window === "undefined") return;
@@ -28,6 +28,7 @@ export function emptySession(imageDataUrl = ""): AssessmentSession {
     imageDataUrl,
     quality: null,
     analysis: null,
+    followUpQuestions: [],
     intake: {},
     followUpAnswers: {},
     report: null,

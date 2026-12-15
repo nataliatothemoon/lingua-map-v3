@@ -15,14 +15,14 @@ export function PatternDeepDive({ dive }: { dive: Dive }) {
   return (
     <article
       id={patternAnchor(dive.patternId)}
-      className="scroll-mt-24 space-y-7 rounded-3xl border border-[var(--line)] bg-white/90 p-6 shadow-[0_12px_40px_rgba(20,40,36,0.05)] sm:p-8"
+      className="scroll-mt-24 space-y-7 border border-[var(--line)] bg-ink-900 p-6 sm:p-8"
     >
       <header className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <RoleBadge role={dive.role} />
           <span className="text-xs capitalize text-[var(--ink-muted)]">{dive.confidence} confidence</span>
         </div>
-        <h3 className="font-[family-name:var(--font-display)] text-2xl text-[var(--ink)] sm:text-3xl">{dive.name}</h3>
+        <h3 className="font-serif font-light text-2xl text-[var(--ink)] sm:text-3xl">{dive.name}</h3>
         <RichText text={dive.plainLanguageSummary} className="max-w-[70ch]" />
         {dive.isFallback && (
           <p className="text-xs text-[var(--ink-muted)]">
@@ -37,7 +37,7 @@ export function PatternDeepDive({ dive }: { dive: Dive }) {
           <ul className="space-y-2">
             {dive.yourEvidence.map((e) => (
               <li key={e.detail} className="flex gap-3 text-sm text-[var(--ink-muted)]">
-                <span className="mt-0.5 h-fit shrink-0 rounded-md bg-[var(--panel-strong)] px-2 py-0.5 text-[0.7rem] font-semibold uppercase tracking-wide text-[var(--ink)]">
+                <span className="mt-0.5 h-fit shrink-0 bg-[var(--panel-strong)] px-2 py-0.5 text-[0.7rem] font-semibold uppercase tracking-wide text-[var(--ink)]">
                   {SOURCE_LABELS[e.source]}
                 </span>
                 <span>{e.detail}</span>
@@ -57,7 +57,7 @@ export function PatternDeepDive({ dive }: { dive: Dive }) {
           <SubHeading>How your tongue shows it</SubHeading>
           <ul className="grid gap-3 sm:grid-cols-2">
             {dive.howYourTongueShowsIt.map((t) => (
-              <li key={`${t.zone}-${t.sign}`} className="rounded-xl bg-[var(--panel)] p-4 text-sm">
+              <li key={`${t.zone}-${t.sign}`} className="bg-[var(--panel)] p-4 text-sm">
                 <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent)]">{t.zone}</p>
                 <p className="mt-1 font-medium text-[var(--ink)]">{t.sign}</p>
                 <p className="mt-1 text-[var(--ink-muted)]">
@@ -107,7 +107,7 @@ export function PatternDeepDive({ dive }: { dive: Dive }) {
         <div className="space-y-4">
           <SubHeading>Actions and care</SubHeading>
           {dive.dailyLifeConsiderations.map((group) => (
-            <div key={group.theme} className="rounded-2xl border border-[var(--line)] p-4">
+            <div key={group.theme} className="border border-[var(--line)] p-4">
               <p className="font-semibold text-[var(--ink)]">{group.theme}</p>
               <ul className="mt-2 space-y-2 text-sm">
                 {group.actions.map((a) => (
@@ -132,7 +132,7 @@ export function PatternDeepDive({ dive }: { dive: Dive }) {
           <SubHeading>Food therapy</SubHeading>
           <ul className="grid gap-3 sm:grid-cols-2">
             {dive.foodTherapy.map((f) => (
-              <li key={f.food} className="rounded-xl bg-[var(--panel)] p-4 text-sm">
+              <li key={f.food} className="bg-[var(--panel)] p-4 text-sm">
                 <p className="font-medium text-[var(--ink)]">{f.food}</p>
                 <p className="mt-1 text-[var(--ink-muted)]">
                   <InlineText text={f.why} />

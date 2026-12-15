@@ -46,7 +46,7 @@ export function TongueCapture({ onCaptured, quality, busy }: Props) {
         }
       } catch {
         setCameraError(
-          "Camera access was denied or is unavailable. You can still use a photo from your device.",
+          "Camera access was denied or is unavailable. You can still upload a photo from your device.",
         );
       }
     }
@@ -81,7 +81,7 @@ export function TongueCapture({ onCaptured, quality, busy }: Props) {
 
   return (
     <div className="space-y-4">
-      <div className="relative overflow-hidden rounded-2xl border border-[var(--line)] bg-[#0f1c1a] shadow-[0_20px_50px_rgba(15,40,36,0.18)]">
+      <div className="relative overflow-hidden border border-[var(--line)] bg-ink-950">
         {!cameraError ? (
           <video
             ref={videoRef}
@@ -104,21 +104,21 @@ export function TongueCapture({ onCaptured, quality, busy }: Props) {
                 rx="70"
                 ry="95"
                 fill="none"
-                stroke="rgba(232,244,240,0.85)"
+                stroke="rgba(188,202,189,0.85)"
                 strokeWidth="3"
                 strokeDasharray="8 6"
               />
               <path
                 d="M70 70 Q100 40 130 70"
                 fill="none"
-                stroke="rgba(232,244,240,0.55)"
+                stroke="rgba(188,202,189,0.55)"
                 strokeWidth="2"
               />
             </svg>
           </div>
         )}
 
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 to-transparent p-4 text-xs text-white/90">
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 to-transparent p-4 text-xs text-ivory-100">
           Align your tongue inside the outline. Bright, even light works best.
         </div>
       </div>
@@ -130,7 +130,7 @@ export function TongueCapture({ onCaptured, quality, busy }: Props) {
           "Face the camera; fill the outline",
           "No filters, food dye, or sticky residue",
         ].map((tip) => (
-          <li key={tip} className="flex gap-2 rounded-lg bg-[var(--panel)] px-3 py-2">
+          <li key={tip} className="flex gap-2 bg-[var(--panel)] px-3 py-2">
             <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
             <span>{tip}</span>
           </li>
@@ -138,7 +138,7 @@ export function TongueCapture({ onCaptured, quality, busy }: Props) {
       </ul>
 
       {quality && !quality.clear && (
-        <div className="rounded-xl border border-amber-700/30 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+        <div className="border border-brass-400/30 bg-brass-400/10 px-4 py-3 text-sm text-ivory-100">
           <p className="font-medium">Let’s improve this photo</p>
           {quality.issues.length > 0 && (
             <ul className="mt-2 list-disc space-y-1 pl-5">
@@ -165,7 +165,7 @@ export function TongueCapture({ onCaptured, quality, busy }: Props) {
           type="button"
           disabled={busy || !!cameraError || !ready}
           onClick={captureFrame}
-          className="inline-flex flex-1 items-center justify-center rounded-full bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex flex-1 items-center justify-center bg-ivory-50 hover:bg-sage-300 text-label border border-ivory-50 px-5 py-3.5 text-ink-950 transition-colors duration-300 hover:border-sage-300 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {busy ? "Checking photo…" : "Capture tongue"}
         </button>
@@ -173,7 +173,7 @@ export function TongueCapture({ onCaptured, quality, busy }: Props) {
           type="button"
           disabled={busy || !!cameraError}
           onClick={() => setFacingMode((m) => (m === "user" ? "environment" : "user"))}
-          className="rounded-full border border-[var(--line)] bg-white px-4 py-3 text-sm text-[var(--ink)] disabled:opacity-50"
+          className="text-label border border-ivory-50/25 px-4 py-3.5 text-ivory-100 transition-colors duration-300 hover:border-ivory-50/60 hover:bg-ivory-50/5 disabled:opacity-50"
         >
           Flip camera
         </button>
@@ -181,7 +181,7 @@ export function TongueCapture({ onCaptured, quality, busy }: Props) {
           type="button"
           disabled={busy}
           onClick={() => fileRef.current?.click()}
-          className="rounded-full border border-[var(--line)] bg-white px-4 py-3 text-sm text-[var(--ink)] disabled:opacity-50"
+          className="text-label border border-ivory-50/25 px-4 py-3.5 text-ivory-100 transition-colors duration-300 hover:border-ivory-50/60 hover:bg-ivory-50/5 disabled:opacity-50"
         >
           Use a photo instead
         </button>

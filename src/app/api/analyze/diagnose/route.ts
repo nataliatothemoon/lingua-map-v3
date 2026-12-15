@@ -46,6 +46,7 @@ export async function POST(request: Request) {
   const followUps = (payload.followUpQuestions || []).map((q) => ({
     question: q.question,
     answer: answers[q.id] ?? "not answered",
+    distinguishes: q.distinguishes ?? [],
   }));
 
   const userInput = JSON.stringify({
